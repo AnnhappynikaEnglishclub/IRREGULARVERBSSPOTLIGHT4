@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Verbs Adventure 🚀</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0c0c1e 0%, #1a1a3e 50%, #0d0d2b 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 3px solid #667eea;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea, #f093fb, #667eea);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #a0aec0;
+            margin-top: 10px;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .score-item {
+            background: linear-gradient(135deg, rgba(237, 137, 54, 0.3), rgba(245, 96, 64, 0.3));
+            padding: 15px 30px;
+            border-radius: 15px;
+            border: 2px solid #ed8936;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3em;
+            box-shadow: 0 0 20px rgba(237, 137, 54, 0.4);
+        }
+
+        .score-item span {
+            color: #fbd38d;
+            font-weight: bold;
+        }
+
+        .main-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .menu-btn {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.4), rgba(118, 75, 162, 0.4));
+            border: 3px solid #667eea;
+            padding: 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.6);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.6), rgba(118, 75, 162, 0.6));
+        }
+
+        .menu-btn .icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .menu-btn h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #e0e0ff;
+        }
+
+        .menu-btn p {
+            color: #a0aec0;
+            font-size: 0.95em;
+        }
+
+        .menu-btn .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb, #667eea);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .game-area {
+            display: none;
+            background: linear-gradient(135deg, rgba(26, 32, 44, 0.8), rgba(45, 55, 72, 0.8));
+            border-radius: 20px;
+            padding: 40px;
+            border: 3px solid #667eea;
+            box-shadow: 0 0 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .game-area.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(229, 62, 62, 0.5);
+        }
+
+        .game-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2em;
+            color: #667eea;
+        }
+
+        .flip-cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 250px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border: 3px solid #667eea;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.4), rgba(118, 75, 162, 0.4));
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, rgba(237, 137, 54, 0.4), rgba(245, 96, 64, 0.4));
+            transform: rotateY(180deg);
+            border-color: #ed8936;
+        }
+
+        .verb-forms .form {
+            display: block;
+            margin: 8px 0;
+            padding: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+        }
+
+        .form-label {
+            font-size: 0.7em;
+            color: #a0aec0;
+            margin-right: 10px;
+        }
+
+        .russian-translation {
+            font-size: 2em;
+            font-weight: bold;
+            color: #fbd38d;
+        }
+
+        .speak-btn {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .speak-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(72, 187, 120, 0.5);
+        }
+
+        .flip-hint {
+            text-align: center;
+            color: #a0aec0;
+            margin-top: 20px;
+        }
+
+        .matching-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .match-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            border: 2px solid #667eea;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .match-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .match-card.selected {
+            background: linear-gradient(135deg, rgba(237, 137, 54, 0.5), rgba(245, 96, 64, 0.5));
+            border-color: #ed8936;
+            transform: scale(1.1);
+        }
+
+        .match-card.matched {
+            animation: fadeOut 0.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: scale(0.5);
+                pointer-events: none;
+            }
+        }
+
+        .match-card .russian {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #fbd38d;
+        }
+
+        .match-card .english {
+            color: #9ae6b4;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .verb-question {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border: 2px solid #667eea;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .question-text {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #e0e0ff;
+        }
+
+        .hint {
+            color: #a0aec0;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .verb-input {
+            background: rgba(26, 32, 44, 0.8);
+            border: 3px solid #667eea;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.3em;
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            width: 200px;
+            transition: all 0.3s;
+        }
+
+        .verb-input:focus {
+            outline: none;
+            border-color: #f093fb;
+            box-shadow: 0 0 20px rgba(240, 147, 251, 0.5);
+        }
+
+        .missing-letters-game {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .verb-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .verb-info .russian {
+            font-size: 2em;
+            color: #fbd38d;
+            margin-bottom: 10px;
+        }
+
+        .verb-info .base-form {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5em;
+            color: #667eea;
+        }
+
+        .forms-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .form-column {
+            background: rgba(102, 126, 234, 0.15);
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .form-label-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9em;
+            color: #a0aec0;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .word-display {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em;
+            margin: 20px 0;
+            letter-spacing: 3px;
+            min-height: 60px;
+        }
+
+        .word-letter {
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .blank-slot {
+            display: inline-block;
+            min-width: 50px;
+            height: 60px;
+            border-bottom: 3px solid #f093fb;
+            margin: 0 5px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .blank-slot:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .blank-slot.filled {
+            border-color: #48bb78;
+            background: rgba(72, 187, 120, 0.2);
+        }
+
+        .blank-slot.filled .placed-letter {
+            color: #48bb78;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1em;
+        }
+
+        .blank-slot.wrong {
+            border-color: #f56565;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .letters-pool {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            padding: 20px;
+            background: rgba(26, 32, 44, 0.6);
+            border-radius: 15px;
+            border: 2px solid #667eea;
+        }
+
+        .letter-tile {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .letter-tile:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .letter-tile.used {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .letter-tile.selected {
+            background: linear-gradient(135deg, #f093fb, #667eea);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(240, 147, 251, 0.6);
+        }
+
+        .check-btn {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .check-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 25px rgba(72, 187, 120, 0.5);
+        }
+
+        .result-message {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            min-height: 40px;
+        }
+
+        .result-message.correct {
+            color: #48bb78;
+            animation: bounce 0.5s;
+        }
+
+        .result-message.incorrect {
+            color: #f56565;
+            animation: shake 0.5s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .next-btn.show {
+            display: inline-block;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .progress-container {
+            background: rgba(26, 32, 44, 0.6);
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 30px;
+            border: 2px solid #667eea;
+        }
+
+        .progress-bar {
+            height: 25px;
+            background: linear-gradient(135deg, #667eea, #f093fb);
+            border-radius: 8px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .rocket {
+            position: fixed;
+            font-size: 3em;
+            animation: fly 10s linear infinite;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        @keyframes fly {
+            from { transform: translate(-100px, 100vh) rotate(45deg); }
+            to { transform: translate(100vw, -100vh) rotate(45deg); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .game-title {
+                font-size: 1.5em;
+            }
+            
+            .matching-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .forms-container {
+                grid-template-columns: 1fr;
+            }
+
+            .word-display {
+                font-size: 2em;
+            }
+        }
+
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f093fb;
+            animation: fall 3s linear;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .auto-flip-info {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 10px;
+            border: 2px solid #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="rocket">🚀</div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🚀 SPACE VERBS ADVENTURE 🌟</h1>
+            <div class="subtitle">Изучай неправильные глаголы в космическом приключении!</div>
+        </div>
+
+        <div class="score-board">
+            <div class="score-item">⭐ Очки: <span id="score">0</span></div>
+            <div class="score-item">🏆 Уровень: <span id="level">1</span></div>
+        </div>
+
+        <div class="main-menu" id="mainMenu">
+            <div class="menu-btn" onclick="startGame(0)">
+                <div class="icon">🎴</div>
+                <h3>Игра 0: Карточки</h3>
+                <p>Вращающиеся карточки с озвучкой</p>
+                <span class="badge">ТРЕНИРОВКА</span>
+            </div>
+
+            <div class="menu-btn" onclick="startGame(1)">
+                <div class="icon">🎯</div>
+                <h3>Игра 1: Найди пару</h3>
+                <p>Соедини русский глагол с английскими формами</p>
+                <span class="badge">ЛЕГКО</span>
+            </div>
+            
+            <div class="menu-btn" onclick="startGame(2)">
+                <div class="icon">🔍</div>
+                <h3>Игра 2: Выбери формы</h3>
+                <p>Найди Past Simple и Past Participle</p>
+                <span class="badge">СРЕДНЕ</span>
+            </div>
+            
+            <div class="menu-btn" onclick="startGame(3)">
+                <div class="icon">🔤</div>
+                <h3>Игра 3: Вставь буквы</h3>
+                <p>Заполни пропущенные буквы в формах</p>
+                <span class="badge">СЛОЖНО</span>
+            </div>
+
+            <div class="menu-btn" onclick="startGame(4)">
+                <div class="icon">✏️</div>
+                <h3>Игра 4: Впиши Past Simple</h3>
+                <p>Напиши вторую форму глагола</p>
+                <span class="badge">СРЕДНЕ</span>
+            </div>
+            
+            <div class="menu-btn" onclick="startGame(5)">
+                <div class="icon">📝</div>
+                <h3>Игра 5: Впиши Past Participle</h3>
+                <p>Напиши третью форму глагола</p>
+                <span class="badge">СРЕДНЕ</span>
+            </div>
+            
+            <div class="menu-btn" onclick="startGame(6)">
+                <div class="icon">🎓</div>
+                <h3>Игра 6: Мастер глаголов</h3>
+                <p>Впиши обе формы глагола</p>
+                <span class="badge">ЭКСПЕРТ</span>
+            </div>
+        </div>
+
+        <!-- Game 0: Flip Cards -->
+        <div class="game-area" id="game0">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToMenu()">← Назад в меню</button>
+                <h2 class="game-title">🎴 Вращающиеся карточки</h2>
+            </div>
+            <div class="auto-flip-info">
+                🎵 Карточки автоматически переворачиваются каждые 5 секунд<br>
+                🔊 Нажми на динамик, чтобы услышать произношение<br>
+                👆 Или кликни на карточку, чтобы перевернуть вручную
+            </div>
+            <div class="flip-cards-container" id="flipCardsContainer"></div>
+        </div>
+
+        <!-- Game 1: Matching -->
+        <div class="game-area" id="game1">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToMenu()">← Назад в меню</button>
+                <h2 class="game-title">🎯 Найди пару</h2>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress1" style="width: 0%">0/15</div>
+            </div>
+            <div class="matching-grid" id="matchingGrid"></div>
+        </div>
+
+        <!-- Game 2: Choose Forms -->
+        <div class="game-area" id="game2">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToMenu()">← Назад в меню</button>
+                <h2 class="game-title">🔍 Выбери формы</h2>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress2" style="width: 0%">0/15</div>
+            </div>
+            <div class="verb-question" id="question2"></div>
+            <div class="result-message" id="result2"></div>
+            <button class="next-btn" id="next2" onclick="nextQuestion(2)">Следующий глагол →</button>
+        </div>
+
+        <!-- Game 3: Missing Letters -->
+        <div class="game-area" id="game3">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToMenu()">← Назад в меню</button>
+                <h2 class="game-title">🔤 Вставь пропущенные буквы</h2>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress3" style="width: 0%">0/15</div>
+            </div>
+            <div class="missing-letters-game" id="question3"></div>
+            <div class="result-message" id="result3"></div>
+            <button class="next-btn" id="next3" onclick="nextQuestion(3)">Следующий глагол →</button>
+        </div>
+
+        <!-- Game 4: Write Past Simple -->
+        <div class="game-area" id="game4">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToMenu()">← Назад в меню</button>
+                <h2 class="game-title">✏️ Впиши Past Simple</h2>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress4" style="width: 0%">0/15</div>
+            </div>
+            <div class="verb-question" id="question4"></div>
+            <div class="input-group">
+                <input type="text" class="verb-input" id="input4" placeholder="Past Simple" autocomplete="off">
+            </div>
+            <button class="check-btn" onclick="checkAnswer(4)">Проверить ✓</button>
+            <div class="result-message" id="result4"></div>
+            <button class="next-btn" id="next4" onclick="nextQuestion(4)">Следующий глагол →</button>
+        </div>
+
+        <!-- Game 5: Write Past Participle -->
+        <div class="game-area" id="game5">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToMenu()">← Назад в меню</button>
+                <h2 class="game-title">📝 Впиши Past Participle</h2>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress5" style="width: 0%">0/15</div>
+            </div>
+            <div class="verb-question" id="question5"></div>
+            <div class="input-group">
+                <input type="text" class="verb-input" id="input5" placeholder="Past Participle" autocomplete="off">
+            </div>
+            <button class="check-btn" onclick="checkAnswer(5)">Проверить ✓</button>
+            <div class="result-message" id="result5"></div>
+            <button class="next-btn" id="next5" onclick="nextQuestion(5)">Следующий глагол →</button>
+        </div>
+
+        <!-- Game 6: Write Both Forms -->
+        <div class="game-area" id="game6">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToMenu()">← Назад в меню</button>
+                <h2 class="game-title">🎓 Мастер глаголов</h2>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress6" style="width: 0%">0/15</div>
+            </div>
+            <div class="verb-question" id="question6"></div>
+            <div class="input-group">
+                <input type="text" class="verb-input" id="input6a" placeholder="Past Simple" autocomplete="off">
+                <input type="text" class="verb-input" id="input6b" placeholder="Past Participle" autocomplete="off">
+            </div>
+            <button class="check-btn" onclick="checkAnswer(6)">Проверить ✓</button>
+            <div class="result-message" id="result6"></div>
+            <button class="next-btn" id="next6" onclick="nextQuestion(6)">Следующий глагол →</button>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration"></div>
+
+    <script>
+        const verbs = [
+            { russian: 'рисовать', forms: ['draw', 'drew', 'drawn'] },
+            { russian: 'пить', forms: ['drink', 'drank', 'drunk'] },
+            { russian: 'есть', forms: ['eat', 'ate', 'eaten'] },
+            { russian: 'делать, создавать', forms: ['make', 'made', 'made'] },
+            { russian: 'петь', forms: ['sing', 'sang', 'sung'] },
+            { russian: 'идти, ехать', forms: ['go', 'went', 'gone'] },
+            { russian: 'видеть', forms: ['see', 'saw', 'seen'] },
+            { russian: 'приходить', forms: ['come', 'came', 'come'] },
+            { russian: 'ездить верхом, кататься', forms: ['ride', 'rode', 'ridden'] },
+            { russian: 'иметь', forms: ['have', 'had', 'had'] },
+            { russian: 'покупать', forms: ['buy', 'bought', 'bought'] },
+            { russian: 'оставлять, покидать', forms: ['leave', 'left', 'left'] },
+            { russian: 'спать', forms: ['sleep', 'slept', 'slept'] },
+            { russian: 'писать', forms: ['write', 'wrote', 'written'] },
+            { russian: 'давать', forms: ['give', 'gave', 'given'] }
+        ];
+
+        // Missing letters patterns - ИСПРАВЛЕНО И ПРОВЕРЕНО
+        const missingLettersPatterns = [
+            { // draw - drew - drawn
+                blanks: [
+                    { form: 0, pos: 2, letter: 'a' },  // dr[a]w
+                    { form: 1, pos: 2, letter: 'e' },  // dr[e]w
+                    { form: 2, pos: 3, letter: 'w' }   // dra[w]n
+                ],
+                options: ['a', 'e', 'w', 'o']
+            },
+            { // drink - drank - drunk (n нужна дважды!)
+                blanks: [
+                    { form: 0, pos: 3, letter: 'n' },  // dri[n]k
+                    { form: 1, pos: 2, letter: 'a' },  // dr[a]nk
+                    { form: 2, pos: 3, letter: 'n' }   // dru[n]k
+                ],
+                options: ['n', 'n', 'a', 'm']  // n ДВАЖДЫ!
+            },
+            { // eat - ate - eaten
+                blanks: [
+                    { form: 0, pos: 0, letter: 'e' },  // [e]at
+                    { form: 1, pos: 0, letter: 'a' },  // [a]te
+                    { form: 2, pos: 3, letter: 'e' }   // eat[e]n
+                ],
+                options: ['e', 'e', 'a', 't']  // e дважды!
+            },
+            { // make - made - made
+                blanks: [
+                    { form: 0, pos: 1, letter: 'a' },  // m[a]ke
+                    { form: 1, pos: 2, letter: 'd' },  // ma[d]e
+                    { form: 2, pos: 2, letter: 'd' }   // ma[d]e
+                ],
+                options: ['a', 'd', 'd', 'k']  // d дважды!
+            },
+            { // sing - sang - sung
+                blanks: [
+                    { form: 0, pos: 1, letter: 'i' },  // s[i]ng
+                    { form: 1, pos: 1, letter: 'a' },  // s[a]ng
+                    { form: 2, pos: 1, letter: 'u' }   // s[u]ng
+                ],
+                options: ['i', 'a', 'u', 'n']
+            },
+            { // go - went - gone
+                blanks: [
+                    { form: 0, pos: 1, letter: 'o' },  // g[o]
+                    { form: 1, pos: 1, letter: 'e' },  // w[e]nt
+                    { form: 2, pos: 1, letter: 'o' }   // g[o]ne
+                ],
+                options: ['o', 'o', 'e', 'a']  // o дважды!
+            },
+            { // see - saw - seen
+                blanks: [
+                    { form: 0, pos: 1, letter: 'e' },  // s[e]e
+                    { form: 1, pos: 2, letter: 'w' },  // sa[w]
+                    { form: 2, pos: 3, letter: 'n' }   // see[n]
+                ],
+                options: ['e', 'w', 'n', 'a']
+            },
+            { // come - came - come
+                blanks: [
+                    { form: 0, pos: 1, letter: 'o' },  // c[o]me
+                    { form: 1, pos: 1, letter: 'a' },  // c[a]me
+                    { form: 2, pos: 1, letter: 'o' }   // c[o]me
+                ],
+                options: ['o', 'o', 'a', 'm']  // o дважды!
+            },
+            { // ride - rode - ridden
+                blanks: [
+                    { form: 0, pos: 2, letter: 'd' },  // ri[d]e
+                    { form: 1, pos: 2, letter: 'd' },  // ro[d]e
+                    { form: 2, pos: 3, letter: 'd' }   // rid[d]en
+                ],
+                options: ['d', 'd', 'd', 't']  // d ТРИЖДЫ!
+            },
+            { // have - had - had
+                blanks: [
+                    { form: 0, pos: 1, letter: 'a' },  // h[a]ve
+                    { form: 1, pos: 1, letter: 'a' },  // h[a]d
+                    { form: 2, pos: 1, letter: 'a' }   // h[a]d
+                ],
+                options: ['a', 'a', 'a', 'v']  // a ТРИЖДЫ!
+            },
+            { // buy - bought - bought
+                blanks: [
+                    { form: 0, pos: 1, letter: 'u' },  // b[u]y
+                    { form: 1, pos: 2, letter: 'u' },  // bo[u]ght
+                    { form: 2, pos: 2, letter: 'u' }   // bo[u]ght
+                ],
+                options: ['u', 'u', 'u', 'g']  // u ТРИЖДЫ!
+            },
+            { // leave - left - left
+                blanks: [
+                    { form: 0, pos: 2, letter: 'a' },  // le[a]ve
+                    { form: 1, pos: 2, letter: 'f' },  // le[f]t
+                    { form: 2, pos: 2, letter: 'f' }   // le[f]t
+                ],
+                options: ['a', 'f', 'f', 'v']  // f дважды!
+            },
+            { // sleep - slept - slept
+                blanks: [
+                    { form: 0, pos: 2, letter: 'e' },  // sl[e]ep
+                    { form: 1, pos: 2, letter: 'e' },  // sl[e]pt
+                    { form: 2, pos: 2, letter: 'e' }   // sl[e]pt
+                ],
+                options: ['e', 'e', 'e', 'p']  // e ТРИЖДЫ!
+            },
+            { // write - wrote - written
+                blanks: [
+                    { form: 0, pos: 2, letter: 'i' },  // wr[i]te
+                    { form: 1, pos: 2, letter: 'o' },  // wr[o]te
+                    { form: 2, pos: 3, letter: 't' }   // wri[t]ten
+                ],
+                options: ['i', 'o', 't', 'e']
+            },
+            { // give - gave - given
+                blanks: [
+                    { form: 0, pos: 1, letter: 'i' },  // g[i]ve
+                    { form: 1, pos: 1, letter: 'a' },  // g[a]ve
+                    { form: 2, pos: 3, letter: 'e' }   // giv[e]n
+                ],
+                options: ['i', 'a', 'e', 'v']
+            }
+        ];
+
+        let score = 0;
+        let currentGame = 0;
+        let currentQuestion = 0;
+        let currentVerb = null;
+        let selectedCard = null;
+        let matchedPairs = 0;
+        let flipCardInterval = null;
+        let currentFlipIndex = 0;
+        let selectedOptions2 = { past: null, participle: null };
+        let selectedLetterTile = null;
+        let currentMissingState = {};
+        let placedLetters = {};
+
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function playSpaceSound(type = 'flip') {
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            if (type === 'flip') {
+                oscillator.frequency.setValueAtTime(400, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.3);
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                oscillator.start(audioCtx.currentTime);
+                oscillator.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'correct') {
+                oscillator.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                oscillator.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+                oscillator.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2);
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                oscillator.start(audioCtx.currentTime);
+                oscillator.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'wrong') {
+                oscillator.frequency.setValueAtTime(200, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.3);
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                oscillator.start(audioCtx.currentTime);
+                oscillator.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'place') {
+                oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1);
+                gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                oscillator.start(audioCtx.currentTime);
+                oscillator.stop(audioCtx.currentTime + 0.15);
+            }
+        }
+
+        function speakVerb(verb) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(verb.forms.join(', '));
+                utterance.lang = 'en-US';
+                utterance.rate = 0.8;
+                utterance.pitch = 1;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        createStars();
+
+        function startGame(gameNumber) {
+            currentGame = gameNumber;
+            currentQuestion = 0;
+            
+            document.getElementById('mainMenu').style.display = 'none';
+            document.querySelectorAll('.game-area').forEach(area => area.classList.remove('active'));
+            document.getElementById('game' + gameNumber).classList.add('active');
+            
+            if (gameNumber === 0) {
+                initFlipCards();
+            } else if (gameNumber === 1) {
+                initMatchingGame();
+            } else {
+                loadQuestion(gameNumber);
+            }
+        }
+
+        function backToMenu() {
+            if (flipCardInterval) {
+                clearInterval(flipCardInterval);
+            }
+            document.getElementById('mainMenu').style.display = 'grid';
+            document.querySelectorAll('.game-area').forEach(area => area.classList.remove('active'));
+        }
+
+        function updateScore(points) {
+            score += points;
+            document.getElementById('score').textContent = score;
+            const level = Math.floor(score / 50) + 1;
+            document.getElementById('level').textContent = level;
+        }
+
+        function celebrate() {
+            playSpaceSound('correct');
+            const container = document.getElementById('celebration');
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = ['#f093fb', '#667eea', '#48bb78', '#ed8936', '#f56565'][Math.floor(Math.random() * 5)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Game 0: Flip Cards
+        function initFlipCards() {
+            const container = document.getElementById('flipCardsContainer');
+            container.innerHTML = '';
+            currentFlipIndex = 0;
+            
+            verbs.forEach((verb, index) => {
+                const card = document.createElement('div');
+                card.className = 'flip-card';
+                card.dataset.index = index;
+                
+                card.innerHTML = `
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="verb-forms">
+                                <span class="form"><span class="form-label">V1:</span> ${verb.forms[0]}</span>
+                                <span class="form"><span class="form-label">V2:</span> ${verb.forms[1]}</span>
+                                <span class="form"><span class="form-label">V3:</span> ${verb.forms[2]}</span>
+                            </div>
+                            <button class="speak-btn" onclick="event.stopPropagation(); speakAndPlay('${verb.forms[0]}', '${verb.forms[1]}', '${verb.forms[2]}')">🔊</button>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="russian-translation">${verb.russian}</div>
+                        </div>
+                    </div>
+                `;
+                
+                card.onclick = () => flipCard(card);
+                container.appendChild(card);
+            });
+            
+            flipCardInterval = setInterval(() => {
+                const cards = document.querySelectorAll('.flip-card');
+                if (cards.length > 0) {
+                    if (currentFlipIndex > 0) {
+                        cards[currentFlipIndex - 1].classList.remove('flipped');
+                    }
+                    cards[currentFlipIndex].classList.add('flipped');
+                    playSpaceSound('flip');
+                    
+                    currentFlipIndex++;
+                    if (currentFlipIndex >= cards.length) {
+                        currentFlipIndex = 0;
+                    }
+                }
+            }, 5000);
+        }
+
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+            playSpaceSound('flip');
+        }
+
+        function speakAndPlay(v1, v2, v3) {
+            speakVerb({ forms: [v1, v2, v3] });
+            playSpaceSound('correct');
+        }
+
+        // Game 1: Matching
+        function initMatchingGame() {
+            matchedPairs = 0;
+            const grid = document.getElementById('matchingGrid');
+            grid.innerHTML = '';
+            
+            const shuffled = [...verbs].sort(() => Math.random() - 0.5);
+            const cards = [];
+            
+            shuffled.forEach((verb, index) => {
+                cards.push({ type: 'russian', text: verb.russian, verbIndex: index, id: index });
+                cards.push({ type: 'english', text: verb.forms.join(' - '), verbIndex: index, id: index + 100 });
+            });
+            
+            cards.sort(() => Math.random() - 0.5);
+            
+            cards.forEach(card => {
+                const div = document.createElement('div');
+                div.className = 'match-card';
+                div.dataset.id = card.id;
+                div.dataset.verbIndex = card.verbIndex;
+                
+                if (card.type === 'russian') {
+                    div.innerHTML = `<div class="russian">${card.text}</div>`;
+                } else {
+                    div.innerHTML = `<div class="english">${card.text}</div>`;
+                }
+                
+                div.onclick = () => selectCard(div);
+                grid.appendChild(div);
+            });
+            
+            updateProgress(1, 0, 15);
+        }
+
+        function selectCard(card) {
+            if (card.classList.contains('matched') || card.classList.contains('selected')) return;
+            
+            if (!selectedCard) {
+                selectedCard = card;
+                card.classList.add('selected');
+            } else {
+                if (selectedCard.dataset.verbIndex === card.dataset.verbIndex && 
+                    selectedCard.dataset.id !== card.dataset.id) {
+                    selectedCard.classList.remove('selected');
+                    selectedCard.classList.add('matched');
+                    card.classList.add('matched');
+                    selectedCard = null;
+                    matchedPairs++;
+                    updateScore(10);
+                    updateProgress(1, matchedPairs, 15);
+                    playSpaceSound('correct');
+                    
+                    setTimeout(() => {
+                        if (selectedCard && selectedCard.classList.contains('matched')) {
+                            selectedCard.style.display = 'none';
+                        }
+                        if (card.classList.contains('matched')) {
+                            card.style.display = 'none';
+                        }
+                    }, 500);
+                    
+                    if (matchedPairs === 15) {
+                        setTimeout(() => {
+                            alert('🎉 Поздравляем! Ты прошёл игру!');
+                            celebrate();
+                        }, 600);
+                    }
+                } else {
+                    playSpaceSound('wrong');
+                    selectedCard.classList.remove('selected');
+                    card.classList.add('selected');
+                    setTimeout(() => {
+                        card.classList.remove('selected');
+                        if (selectedCard) {
+                            selectedCard.classList.remove('selected');
+                            selectedCard = null;
+                        }
+                    }, 500);
+                }
+            }
+        }
+
+        // Game 2: Choose Forms
+        function loadQuestion(gameNumber) {
+            if (currentQuestion >= verbs.length) {
+                currentQuestion = 0;
+            }
+            
+            currentVerb = verbs[currentQuestion];
+            updateProgress(gameNumber, currentQuestion, verbs.length);
+            
+            if (gameNumber === 2) {
+                showQuestion2();
+            } else if (gameNumber === 3) {
+                showQuestion3();
+            } else if (gameNumber === 4) {
+                showQuestion4();
+            } else if (gameNumber === 5) {
+                showQuestion5();
+            } else if (gameNumber === 6) {
+                showQuestion6();
+            }
+        }
+
+        function showQuestion2() {
+            const options = [];
+            options.push({ text: currentVerb.forms[1], correct: true, type: 'past' });
+            options.push({ text: currentVerb.forms[2], correct: true, type: 'participle' });
+            
+            const wrongForms = [];
+            verbs.forEach(v => {
+                if (v !== currentVerb) {
+                    wrongForms.push(v.forms[1], v.forms[2]);
+                }
+            });
+            wrongForms.sort(() => Math.random() - 0.5);
+            options.push({ text: wrongForms[0], correct: false, type: 'wrong' });
+            options.push({ text: wrongForms[1], correct: false, type: 'wrong' });
+            
+            options.sort(() => Math.random() - 0.5);
+            
+            let html = `<div class="question-text">📌 Глагол: <strong>${currentVerb.russian}</strong></div>`;
+            html += `<div class="hint">Base form: ${currentVerb.forms[0]}</div>`;
+            html += `<div class="hint">Выбери Past Simple и Past Participle:</div>`;
+            html += `<div class="input-group">`;
+            
+            options.forEach((opt, idx) => {
+                html += `<button class="check-btn" onclick="checkOption2('${opt.text}', ${opt.correct}, '${opt.type}')" style="margin: 5px;">${opt.text}</button>`;
+            });
+            
+            html += `</div>`;
+            document.getElementById('question2').innerHTML = html;
+            document.getElementById('result2').textContent = '';
+            document.getElementById('next2').classList.remove('show');
+            selectedOptions2 = { past: null, participle: null };
+        }
+
+        function checkOption2(text, isCorrect, type) {
+            if (selectedOptions2[type] !== null) return;
+            
+            selectedOptions2[type] = isCorrect;
+            
+            if (selectedOptions2.past !== null && selectedOptions2.participle !== null) {
+                const allCorrect = selectedOptions2.past && selectedOptions2.participle;
+                showResult(2, allCorrect, 
+                    allCorrect ? 'Отлично! Обе формы верные! 🎉' : 'Не совсем правильно. Попробуй ещё раз!',
+                    allCorrect ? [currentVerb.forms[1], currentVerb.forms[2]] : null);
+            }
+        }
+
+        // Game 3: Missing Letters
+        function showQuestion3() {
+            const pattern = missingLettersPatterns[currentQuestion];
+            selectedLetterTile = null;
+            placedLetters = {};
+            
+            pattern.blanks.forEach(blank => {
+                const key = `${blank.form}-${blank.pos}`;
+                placedLetters[key] = null;
+            });
+            
+            let html = `
+                <div class="verb-info">
+                    <div class="russian">${currentVerb.russian}</div>
+                    <div class="base-form">Base: ${currentVerb.forms[0]}</div>
+                    <div class="hint">Выбери букву снизу и нажми на пропуск</div>
+                </div>
+                <div class="forms-container">
+            `;
+            
+            html += `<div class="form-column">
+                <div class="form-label-title">V1 (Base)</div>
+                <div class="word-display" id="word-form-0">
+                    ${renderWordForm(0, currentVerb.forms[0], pattern)}
+                </div>
+            </div>`;
+            
+            html += `<div class="form-column">
+                <div class="form-label-title">V2 (Past)</div>
+                <div class="word-display" id="word-form-1">
+                    ${renderWordForm(1, currentVerb.forms[1], pattern)}
+                </div>
+            </div>`;
+            
+            html += `<div class="form-column">
+                <div class="form-label-title">V3 (Participle)</div>
+                <div class="word-display" id="word-form-2">
+                    ${renderWordForm(2, currentVerb.forms[2], pattern)}
+                </div>
+            </div>`;
+            
+            html += `</div>`;
+            
+            html += `<div class="letters-pool" id="lettersPool">`;
+            pattern.options.forEach(letter => {
+                html += `<button class="letter-tile" onclick="selectLetterTile('${letter}', this)" data-letter="${letter}">${letter}</button>`;
+            });
+            html += `</div>`;
+            
+            document.getElementById('question3').innerHTML = html;
+            document.getElementById('result3').textContent = '';
+            document.getElementById('next3').classList.remove('show');
+        }
+
+        function renderWordForm(formIndex, word, pattern) {
+            let result = '';
+            for (let i = 0; i < word.length; i++) {
+                const blank = pattern.blanks.find(b => b.form === formIndex && b.pos === i);
+                if (blank) {
+                    const key = `${formIndex}-${i}`;
+                    result += `<span class="blank-slot" id="blank-${key}" onclick="placeLetter(${formIndex}, ${i}, '${blank.letter}', this)"></span>`;
+                } else {
+                    result += `<span class="word-letter">${word[i]}</span>`;
+                }
+            }
+            return result;
+        }
+
+        function selectLetterTile(letter, element) {
+            document.querySelectorAll('.letter-tile').forEach(tile => {
+                tile.classList.remove('selected');
+            });
+            
+            element.classList.add('selected');
+            selectedLetterTile = { letter, element };
+            playSpaceSound('place');
+        }
+
+        function placeLetter(formIndex, pos, correctLetter, element) {
+            const key = `${formIndex}-${pos}`;
+            
+            if (placedLetters[key] !== null) {
+                const oldLetter = placedLetters[key];
+                const oldTile = document.querySelector(`.letter-tile[data-letter="${oldLetter}"]`);
+                if (oldTile) {
+                    oldTile.classList.remove('used');
+                }
+                element.innerHTML = '';
+                element.classList.remove('filled');
+                placedLetters[key] = null;
+                return;
+            }
+            
+            if (!selectedLetterTile) {
+                playSpaceSound('wrong');
+                element.classList.add('wrong');
+                setTimeout(() => element.classList.remove('wrong'), 500);
+                return;
+            }
+            
+            const selectedLetter = selectedLetterTile.letter;
+            
+            if (selectedLetter === correctLetter) {
+                element.innerHTML = `<span class="placed-letter">${selectedLetter}</span>`;
+                element.classList.add('filled');
+                placedLetters[key] = selectedLetter;
+                
+                selectedLetterTile.element.classList.add('used');
+                selectedLetterTile.element.classList.remove('selected');
+                selectedLetterTile = null;
+                
+                playSpaceSound('place');
+                
+                checkAllLettersPlaced();
+            } else {
+                playSpaceSound('wrong');
+                element.classList.add('wrong');
+                setTimeout(() => element.classList.remove('wrong'), 500);
+            }
+        }
+
+        function checkAllLettersPlaced() {
+            const pattern = missingLettersPatterns[currentQuestion];
+            let allFilled = true;
+            let allCorrect = true;
+            
+            pattern.blanks.forEach(blank => {
+                const key = `${blank.form}-${blank.pos}`;
+                if (placedLetters[key] === null) {
+                    allFilled = false;
+                } else if (placedLetters[key] !== blank.letter) {
+                    allCorrect = false;
+                }
+            });
+            
+            if (allFilled && allCorrect) {
+                setTimeout(() => {
+                    showResult(3, true, 'Превосходно! Все буквы верные! 🚀');
+                    updateScore(15);
+                    celebrate();
+                }, 300);
+            } else if (allFilled && !allCorrect) {
+                pattern.blanks.forEach(blank => {
+                    const key = `${blank.form}-${blank.pos}`;
+                    if (placedLetters[key] !== blank.letter) {
+                        const slot = document.getElementById(`blank-${key}`);
+                        if (slot) {
+                            slot.classList.add('wrong');
+                        }
+                    }
+                });
+                playSpaceSound('wrong');
+            }
+        }
+
+        // Games 4, 5, 6
+        function showQuestion4() {
+            document.getElementById('question4').innerHTML = `
+                <div class="question-text">📌 Глагол: <strong>${currentVerb.russian}</strong></div>
+                <div class="hint">Base form: ${currentVerb.forms[0]}</div>
+                <div class="hint">Напиши Past Simple (2-я форма):</div>
+            `;
+            document.getElementById('input4').value = '';
+            document.getElementById('result4').textContent = '';
+            document.getElementById('next4').classList.remove('show');
+            document.getElementById('input4').focus();
+        }
+
+        function showQuestion5() {
+            document.getElementById('question5').innerHTML = `
+                <div class="question-text">📌 Глагол: <strong>${currentVerb.russian}</strong></div>
+                <div class="hint">Base form: ${currentVerb.forms[0]}</div>
+                <div class="hint">Напиши Past Participle (3-я форма):</div>
+            `;
+            document.getElementById('input5').value = '';
+            document.getElementById('result5').textContent = '';
+            document.getElementById('next5').classList.remove('show');
+            document.getElementById('input5').focus();
+        }
+
+        function showQuestion6() {
+            document.getElementById('question6').innerHTML = `
+                <div class="question-text">📌 Глагол: <strong>${currentVerb.russian}</strong></div>
+                <div class="hint">Base form: ${currentVerb.forms[0]}</div>
+                <div class="hint">Напиши Past Simple и Past Participle:</div>
+            `;
+            document.getElementById('input6a').value = '';
+            document.getElementById('input6b').value = '';
+            document.getElementById('result6').textContent = '';
+            document.getElementById('next6').classList.remove('show');
+            document.getElementById('input6a').focus();
+        }
+
+        function checkAnswer(gameNumber) {
+            let correct = false;
+            let correctAnswer = '';
+            
+            if (gameNumber === 4) {
+                const userAnswer = document.getElementById('input4').value.trim().toLowerCase();
+                correctAnswer = currentVerb.forms[1];
+                correct = userAnswer === correctAnswer;
+            } else if (gameNumber === 5) {
+                const userAnswer = document.getElementById('input5').value.trim().toLowerCase();
+                correctAnswer = currentVerb.forms[2];
+                correct = userAnswer === correctAnswer;
+            } else if (gameNumber === 6) {
+                const past = document.getElementById('input6a').value.trim().toLowerCase();
+                const participle = document.getElementById('input6b').value.trim().toLowerCase();
+                correct = past === currentVerb.forms[1] && participle === currentVerb.forms[2];
+                correctAnswer = `${currentVerb.forms[1]} / ${currentVerb.forms[2]}`;
+            }
+            
+            showResult(gameNumber, correct,
+                correct ? 'Молодец! Правильно! 🚀' : `Неверно. Правильно: ${correctAnswer}`);
+        }
+
+        function showResult(gameNumber, correct, message) {
+            const resultEl = document.getElementById('result' + gameNumber);
+            resultEl.textContent = message;
+            resultEl.className = 'result-message ' + (correct ? 'correct' : 'incorrect');
+            
+            if (correct) {
+                updateScore(10);
+                celebrate();
+            } else {
+                playSpaceSound('wrong');
+            }
+            
+            document.getElementById('next' + gameNumber).classList.add('show');
+        }
+
+        function nextQuestion(gameNumber) {
+            currentQuestion++;
+            if (currentQuestion >= verbs.length) {
+                currentQuestion = 0;
+                alert('🌟 Отличная работа! Ты прошёл все глаголы! Начинаем сначала!');
+                celebrate();
+            }
+            loadQuestion(gameNumber);
+        }
+
+        function updateProgress(gameNumber, current, total) {
+            const percent = (current / total) * 100;
+            document.getElementById('progress' + gameNumber).style.width = percent + '%';
+            document.getElementById('progress' + gameNumber).textContent = `${current}/${total}`;
+        }
+
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                if (currentGame === 4 && document.getElementById('game4').classList.contains('active')) {
+                    if (!document.getElementById('next4').classList.contains('show')) {
+                        checkAnswer(4);
+                    } else {
+                        nextQuestion(4);
+                    }
+                } else if (currentGame === 5 && document.getElementById('game5').classList.contains('active')) {
+                    if (!document.getElementById('next5').classList.contains('show')) {
+                        checkAnswer(5);
+                    } else {
+                        nextQuestion(5);
+                    }
+                } else if (currentGame === 6 && document.getElementById('game6').classList.contains('active')) {
+                    if (!document.getElementById('next6').classList.contains('show')) {
+                        checkAnswer(6);
+                    } else {
+                        nextQuestion(6);
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
