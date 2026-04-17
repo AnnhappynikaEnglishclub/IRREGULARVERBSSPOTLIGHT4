@@ -788,7 +788,7 @@
                 <h2 class="game-title">🎯 Найди пару</h2>
             </div>
             <div class="progress-container">
-                <div class="progress-bar" id="progress1" style="width: 0%">0/15</div>
+                <div class="progress-bar" id="progress1" style="width: 0%">0/21</div>
             </div>
             <div class="matching-grid" id="matchingGrid"></div>
         </div>
@@ -800,7 +800,7 @@
                 <h2 class="game-title">🔍 Выбери формы</h2>
             </div>
             <div class="progress-container">
-                <div class="progress-bar" id="progress2" style="width: 0%">0/15</div>
+                <div class="progress-bar" id="progress2" style="width: 0%">0/21</div>
             </div>
             <div class="verb-question" id="question2"></div>
             <div class="result-message" id="result2"></div>
@@ -814,7 +814,7 @@
                 <h2 class="game-title">🔤 Вставь пропущенные буквы</h2>
             </div>
             <div class="progress-container">
-                <div class="progress-bar" id="progress3" style="width: 0%">0/15</div>
+                <div class="progress-bar" id="progress3" style="width: 0%">0/21</div>
             </div>
             <div class="missing-letters-game" id="question3"></div>
             <div class="result-message" id="result3"></div>
@@ -828,7 +828,7 @@
                 <h2 class="game-title">✏️ Впиши Past Simple</h2>
             </div>
             <div class="progress-container">
-                <div class="progress-bar" id="progress4" style="width: 0%">0/15</div>
+                <div class="progress-bar" id="progress4" style="width: 0%">0/21</div>
             </div>
             <div class="verb-question" id="question4"></div>
             <div class="input-group">
@@ -846,7 +846,7 @@
                 <h2 class="game-title">📝 Впиши Past Participle</h2>
             </div>
             <div class="progress-container">
-                <div class="progress-bar" id="progress5" style="width: 0%">0/15</div>
+                <div class="progress-bar" id="progress5" style="width: 0%">0/21</div>
             </div>
             <div class="verb-question" id="question5"></div>
             <div class="input-group">
@@ -864,7 +864,7 @@
                 <h2 class="game-title">🎓 Мастер глаголов</h2>
             </div>
             <div class="progress-container">
-                <div class="progress-bar" id="progress6" style="width: 0%">0/15</div>
+                <div class="progress-bar" id="progress6" style="width: 0%">0/21</div>
             </div>
             <div class="verb-question" id="question6"></div>
             <div class="input-group">
@@ -895,131 +895,37 @@
             { russian: 'оставлять, покидать', forms: ['leave', 'left', 'left'] },
             { russian: 'спать', forms: ['sleep', 'slept', 'slept'] },
             { russian: 'писать', forms: ['write', 'wrote', 'written'] },
-            { russian: 'давать', forms: ['give', 'gave', 'given'] }
+            { russian: 'давать', forms: ['give', 'gave', 'given'] },
+            { russian: 'быть', forms: ['be', 'was/were', 'been'] },
+            { russian: 'делать', forms: ['do', 'did', 'done'] },
+            { russian: 'плавать', forms: ['swim', 'swam', 'swum'] },
+            { russian: 'брать', forms: ['take', 'took', 'taken'] },
+            { russian: 'встречать', forms: ['meet', 'met', 'met'] },
+            { russian: 'получать', forms: ['get', 'got', 'got'] }
         ];
 
-        // Missing letters patterns - ИСПРАВЛЕНО И ПРОВЕРЕНО
         const missingLettersPatterns = [
-            { // draw - drew - drawn
-                blanks: [
-                    { form: 0, pos: 2, letter: 'a' },  // dr[a]w
-                    { form: 1, pos: 2, letter: 'e' },  // dr[e]w
-                    { form: 2, pos: 3, letter: 'w' }   // dra[w]n
-                ],
-                options: ['a', 'e', 'w', 'o']
-            },
-            { // drink - drank - drunk (n нужна дважды!)
-                blanks: [
-                    { form: 0, pos: 3, letter: 'n' },  // dri[n]k
-                    { form: 1, pos: 2, letter: 'a' },  // dr[a]nk
-                    { form: 2, pos: 3, letter: 'n' }   // dru[n]k
-                ],
-                options: ['n', 'n', 'a', 'm']  // n ДВАЖДЫ!
-            },
-            { // eat - ate - eaten
-                blanks: [
-                    { form: 0, pos: 0, letter: 'e' },  // [e]at
-                    { form: 1, pos: 0, letter: 'a' },  // [a]te
-                    { form: 2, pos: 3, letter: 'e' }   // eat[e]n
-                ],
-                options: ['e', 'e', 'a', 't']  // e дважды!
-            },
-            { // make - made - made
-                blanks: [
-                    { form: 0, pos: 1, letter: 'a' },  // m[a]ke
-                    { form: 1, pos: 2, letter: 'd' },  // ma[d]e
-                    { form: 2, pos: 2, letter: 'd' }   // ma[d]e
-                ],
-                options: ['a', 'd', 'd', 'k']  // d дважды!
-            },
-            { // sing - sang - sung
-                blanks: [
-                    { form: 0, pos: 1, letter: 'i' },  // s[i]ng
-                    { form: 1, pos: 1, letter: 'a' },  // s[a]ng
-                    { form: 2, pos: 1, letter: 'u' }   // s[u]ng
-                ],
-                options: ['i', 'a', 'u', 'n']
-            },
-            { // go - went - gone
-                blanks: [
-                    { form: 0, pos: 1, letter: 'o' },  // g[o]
-                    { form: 1, pos: 1, letter: 'e' },  // w[e]nt
-                    { form: 2, pos: 1, letter: 'o' }   // g[o]ne
-                ],
-                options: ['o', 'o', 'e', 'a']  // o дважды!
-            },
-            { // see - saw - seen
-                blanks: [
-                    { form: 0, pos: 1, letter: 'e' },  // s[e]e
-                    { form: 1, pos: 2, letter: 'w' },  // sa[w]
-                    { form: 2, pos: 3, letter: 'n' }   // see[n]
-                ],
-                options: ['e', 'w', 'n', 'a']
-            },
-            { // come - came - come
-                blanks: [
-                    { form: 0, pos: 1, letter: 'o' },  // c[o]me
-                    { form: 1, pos: 1, letter: 'a' },  // c[a]me
-                    { form: 2, pos: 1, letter: 'o' }   // c[o]me
-                ],
-                options: ['o', 'o', 'a', 'm']  // o дважды!
-            },
-            { // ride - rode - ridden
-                blanks: [
-                    { form: 0, pos: 2, letter: 'd' },  // ri[d]e
-                    { form: 1, pos: 2, letter: 'd' },  // ro[d]e
-                    { form: 2, pos: 3, letter: 'd' }   // rid[d]en
-                ],
-                options: ['d', 'd', 'd', 't']  // d ТРИЖДЫ!
-            },
-            { // have - had - had
-                blanks: [
-                    { form: 0, pos: 1, letter: 'a' },  // h[a]ve
-                    { form: 1, pos: 1, letter: 'a' },  // h[a]d
-                    { form: 2, pos: 1, letter: 'a' }   // h[a]d
-                ],
-                options: ['a', 'a', 'a', 'v']  // a ТРИЖДЫ!
-            },
-            { // buy - bought - bought
-                blanks: [
-                    { form: 0, pos: 1, letter: 'u' },  // b[u]y
-                    { form: 1, pos: 2, letter: 'u' },  // bo[u]ght
-                    { form: 2, pos: 2, letter: 'u' }   // bo[u]ght
-                ],
-                options: ['u', 'u', 'u', 'g']  // u ТРИЖДЫ!
-            },
-            { // leave - left - left
-                blanks: [
-                    { form: 0, pos: 2, letter: 'a' },  // le[a]ve
-                    { form: 1, pos: 2, letter: 'f' },  // le[f]t
-                    { form: 2, pos: 2, letter: 'f' }   // le[f]t
-                ],
-                options: ['a', 'f', 'f', 'v']  // f дважды!
-            },
-            { // sleep - slept - slept
-                blanks: [
-                    { form: 0, pos: 2, letter: 'e' },  // sl[e]ep
-                    { form: 1, pos: 2, letter: 'e' },  // sl[e]pt
-                    { form: 2, pos: 2, letter: 'e' }   // sl[e]pt
-                ],
-                options: ['e', 'e', 'e', 'p']  // e ТРИЖДЫ!
-            },
-            { // write - wrote - written
-                blanks: [
-                    { form: 0, pos: 2, letter: 'i' },  // wr[i]te
-                    { form: 1, pos: 2, letter: 'o' },  // wr[o]te
-                    { form: 2, pos: 3, letter: 't' }   // wri[t]ten
-                ],
-                options: ['i', 'o', 't', 'e']
-            },
-            { // give - gave - given
-                blanks: [
-                    { form: 0, pos: 1, letter: 'i' },  // g[i]ve
-                    { form: 1, pos: 1, letter: 'a' },  // g[a]ve
-                    { form: 2, pos: 3, letter: 'e' }   // giv[e]n
-                ],
-                options: ['i', 'a', 'e', 'v']
-            }
+            { blanks: [{ form: 0, pos: 2, letter: 'a' }, { form: 1, pos: 2, letter: 'e' }, { form: 2, pos: 3, letter: 'w' }], options: ['a', 'e', 'w', 'o'] },
+            { blanks: [{ form: 0, pos: 3, letter: 'n' }, { form: 1, pos: 2, letter: 'a' }, { form: 2, pos: 3, letter: 'n' }], options: ['n', 'n', 'a', 'm'] },
+            { blanks: [{ form: 0, pos: 0, letter: 'e' }, { form: 1, pos: 0, letter: 'a' }, { form: 2, pos: 3, letter: 'e' }], options: ['e', 'e', 'a', 't'] },
+            { blanks: [{ form: 0, pos: 1, letter: 'a' }, { form: 1, pos: 2, letter: 'd' }, { form: 2, pos: 2, letter: 'd' }], options: ['a', 'd', 'd', 'k'] },
+            { blanks: [{ form: 0, pos: 1, letter: 'i' }, { form: 1, pos: 1, letter: 'a' }, { form: 2, pos: 1, letter: 'u' }], options: ['i', 'a', 'u', 'n'] },
+            { blanks: [{ form: 0, pos: 1, letter: 'o' }, { form: 1, pos: 1, letter: 'e' }, { form: 2, pos: 1, letter: 'o' }], options: ['o', 'o', 'e', 'a'] },
+            { blanks: [{ form: 0, pos: 1, letter: 'e' }, { form: 1, pos: 2, letter: 'w' }, { form: 2, pos: 3, letter: 'n' }], options: ['e', 'w', 'n', 'a'] },
+            { blanks: [{ form: 0, pos: 1, letter: 'o' }, { form: 1, pos: 1, letter: 'a' }, { form: 2, pos: 1, letter: 'o' }], options: ['o', 'o', 'a', 'm'] },
+            { blanks: [{ form: 0, pos: 2, letter: 'd' }, { form: 1, pos: 2, letter: 'd' }, { form: 2, pos: 3, letter: 'd' }], options: ['d', 'd', 'd', 't'] },
+            { blanks: [{ form: 0, pos: 1, letter: 'a' }, { form: 1, pos: 1, letter: 'a' }, { form: 2, pos: 1, letter: 'a' }], options: ['a', 'a', 'a', 'v'] },
+            { blanks: [{ form: 0, pos: 1, letter: 'u' }, { form: 1, pos: 2, letter: 'u' }, { form: 2, pos: 2, letter: 'u' }], options: ['u', 'u', 'u', 'g'] },
+            { blanks: [{ form: 0, pos: 2, letter: 'a' }, { form: 1, pos: 2, letter: 'f' }, { form: 2, pos: 2, letter: 'f' }], options: ['a', 'f', 'f', 'v'] },
+            { blanks: [{ form: 0, pos: 2, letter: 'e' }, { form: 1, pos: 2, letter: 'e' }, { form: 2, pos: 2, letter: 'e' }], options: ['e', 'e', 'e', 'p'] },
+            { blanks: [{ form: 0, pos: 2, letter: 'i' }, { form: 1, pos: 2, letter: 'o' }, { form: 2, pos: 3, letter: 't' }], options: ['i', 'o', 't', 'e'] },
+            { blanks: [{ form: 0, pos: 1, letter: 'i' }, { form: 1, pos: 1, letter: 'a' }, { form: 2, pos: 3, letter: 'e' }], options: ['i', 'a', 'e', 'v'] },
+            { blanks: [{ form: 0, pos: 1, letter: 'e' }, { form: 1, pos: 1, letter: 'a' }, { form: 2, pos: 2, letter: 'e' }], options: ['e', 'a', 'e', 'b'] },
+            { blanks: [{ form: 0, pos: 1, letter: 'o' }, { form: 1, pos: 1, letter: 'i' }, { form: 2, pos: 2, letter: 'n' }], options: ['o', 'i', 'n', 'd'] },
+            { blanks: [{ form: 0, pos: 2, letter: 'i' }, { form: 1, pos: 2, letter: 'a' }, { form: 2, pos: 2, letter: 'u' }], options: ['i', 'a', 'u', 'w'] },
+            { blanks: [{ form: 0, pos: 2, letter: 'k' }, { form: 1, pos: 2, letter: 'o' }, { form: 2, pos: 3, letter: 'e' }], options: ['k', 'o', 'e', 'a'] },
+            { blanks: [{ form: 0, pos: 2, letter: 'e' }, { form: 1, pos: 2, letter: 't' }, { form: 2, pos: 2, letter: 't' }], options: ['e', 't', 't', 'm'] },
+            { blanks: [{ form: 0, pos: 1, letter: 'e' }, { form: 1, pos: 1, letter: 'o' }, { form: 2, pos: 1, letter: 'o' }], options: ['e', 'o', 'o', 'g'] }
         ];
 
         let score = 0;
@@ -1149,7 +1055,6 @@
             }
         }
 
-        // Game 0: Flip Cards
         function initFlipCards() {
             const container = document.getElementById('flipCardsContainer');
             container.innerHTML = '';
@@ -1207,7 +1112,6 @@
             playSpaceSound('correct');
         }
 
-        // Game 1: Matching
         function initMatchingGame() {
             matchedPairs = 0;
             const grid = document.getElementById('matchingGrid');
@@ -1239,7 +1143,7 @@
                 grid.appendChild(div);
             });
             
-            updateProgress(1, 0, 15);
+            updateProgress(1, 0, verbs.length);
         }
 
         function selectCard(card) {
@@ -1257,7 +1161,7 @@
                     selectedCard = null;
                     matchedPairs++;
                     updateScore(10);
-                    updateProgress(1, matchedPairs, 15);
+                    updateProgress(1, matchedPairs, verbs.length);
                     playSpaceSound('correct');
                     
                     setTimeout(() => {
@@ -1269,7 +1173,7 @@
                         }
                     }, 500);
                     
-                    if (matchedPairs === 15) {
+                    if (matchedPairs === verbs.length) {
                         setTimeout(() => {
                             alert('🎉 Поздравляем! Ты прошёл игру!');
                             celebrate();
@@ -1290,7 +1194,6 @@
             }
         }
 
-        // Game 2: Choose Forms
         function loadQuestion(gameNumber) {
             if (currentQuestion >= verbs.length) {
                 currentQuestion = 0;
@@ -1358,7 +1261,6 @@
             }
         }
 
-        // Game 3: Missing Letters
         function showQuestion3() {
             const pattern = missingLettersPatterns[currentQuestion];
             selectedLetterTile = null;
@@ -1513,7 +1415,6 @@
             }
         }
 
-        // Games 4, 5, 6
         function showQuestion4() {
             document.getElementById('question4').innerHTML = `
                 <div class="question-text">📌 Глагол: <strong>${currentVerb.russian}</strong></div>
